@@ -1,9 +1,17 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import {
+  CHRISTMAS_PACKAGE_INQUIRY_MESSAGE,
+  CHRISTMAS_PACKAGE_TRIP_ID,
+} from "../../components/christmas-package";
 
-const whatsappNumber = "2349345676537";
+const whatsappNumber = "2349345645679";
+const officeAddress =
+  "The Lords Green Plaza, No. 1 Imose Close, Off Shagamu Road, Ikorodu";
+const officeMapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeAddress)}`;
 
 const openWhatsAppMessage = (formData: FormData, source: string) => {
   const name = String(formData.get("name") || "").trim();
@@ -46,8 +54,8 @@ const contactCards = [
   },
   {
     title: "Office Address",
-    lines: ["123 Freedom Way, Lekki Phase 1,", "Lagos, Nigeria."],
-    href: "https://www.google.com/maps/search/?api=1&query=123%20Freedom%20Way%20Lekki%20Phase%201%20Lagos%20Nigeria",
+    lines: ["The Lords Green Plaza, No. 1 Imose Close,", "Off Shagamu Road, Ikorodu."],
+    href: officeMapHref,
     icon: (
       <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" />
     ),
@@ -62,7 +70,32 @@ const contactCards = [
   },
 ];
 
-const ContactPage = () => {
+const ContactPageContent = () => {
+  const searchParams = useSearchParams();
+  const isChristmasTripInquiry =
+    searchParams.get("trip") === CHRISTMAS_PACKAGE_TRIP_ID;
+  const [selectedService, setSelectedService] = useState(
+    isChristmasTripInquiry ? "Tour Package" : "",
+  );
+  const [message, setMessage] = useState(
+    isChristmasTripInquiry ? CHRISTMAS_PACKAGE_INQUIRY_MESSAGE : "",
+  );
+  const firstInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!isChristmasTripInquiry) return;
+
+    const frameId = window.requestAnimationFrame(() => {
+      document.getElementById("contact-form")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      firstInputRef.current?.focus({ preventScroll: true });
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [isChristmasTripInquiry]);
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     openWhatsAppMessage(new FormData(event.currentTarget), "contact page");
@@ -75,11 +108,12 @@ const ContactPage = () => {
           src="/contact/contact-hero.png"
           alt="Contact WOW The World Logistics"
           fill
-          priority
+          sizes="100vw"
+          preload
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#061947]/95 via-[#06327B]/70 to-transparent" />
-        <div className="relative z-10 flex h-full max-w-[640px] flex-col justify-center px-6 pt-[88px] sm:px-10">
+        <div className="relative z-10 flex h-full max-w-[640px] flex-col justify-center px-6 pt-[128px] sm:px-10">
           <p className="font-inter text-[13px] font-semibold uppercase leading-none text-[#3A86FF]">
             Contact Us
           </p>
@@ -93,7 +127,7 @@ const ContactPage = () => {
         </div>
       </section>
 
-      <section className="bg-[#E0EEFF] px-4 py-[55px] sm:px-6 lg:px-8">
+      <section className="bg-[#E0EEFF] px-4 pb-[55px] pt-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-[1120px] gap-[32px] lg:grid-cols-[430px_1fr]">
           <div className="space-y-[14px]">
             {contactCards.map((card) => (
@@ -123,7 +157,7 @@ const ContactPage = () => {
             ))}
           </div>
 
-          <div className="rounded-[18px] bg-white px-[24px] py-[26px] shadow-[0_0_8px_0_#00000018] transition-shadow duration-300 hover:shadow-[0_12px_30px_0_#0363F11F]">
+          <div id="contact-form" className="scroll-mt-32 rounded-[18px] bg-white px-[24px] py-[26px] shadow-[0_0_8px_0_#00000018] transition-shadow duration-300 hover:shadow-[0_12px_30px_0_#0363F11F]">
             <p className="font-inter text-[13px] font-semibold uppercase leading-none text-[#0363F1]">
               Get In Touch
             </p>
@@ -135,21 +169,34 @@ const ContactPage = () => {
               logistics support.
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-[22px] grid gap-[14px]">
-              <div className="grid gap-[14px] md:grid-cols-2">
-                <input name="name" className="h-[50px] rounded-[5px] border border-black/10 px-[14px] font-inter text-[13px] outline-none transition-colors duration-200 focus:border-[#0363F1]" placeholder="Full Name" />
-                <input name="email" type="email" className="h-[50px] rounded-[5px] border border-black/10 px-[14px] font-inter text-[13px] outline-none transition-colors duration-200 focus:border-[#0363F1]" placeholder="Email Address" />
-                <input name="phone" className="h-[50px] rounded-[5px] border border-black/10 px-[14px] font-inter text-[13px] outline-none transition-colors duration-200 focus:border-[#0363F1]" placeholder="Phone Number" />
-                <select name="service" defaultValue="" className="h-[50px] rounded-[5px] border border-black/10 px-[14px] font-inter text-[13px] text-black/70 outline-none transition-colors duration-200 focus:border-[#0363F1]">
+            <form onSubmit={handleSubmit} className="mt-[22px] grid min-w-0 gap-[14px]">
+              <div className="grid min-w-0 gap-[14px] md:grid-cols-2">
+                <div>
+                  <label htmlFor="contact-name" className="sr-only">Full name</label>
+                  <input ref={firstInputRef} id="contact-name" name="name" autoComplete="name" required className="h-[50px] w-full min-w-0 rounded-[5px] border border-black/10 px-[14px] font-inter text-[13px] outline-none transition-colors duration-200 focus:border-[#0363F1]" placeholder="Full Name" />
+                </div>
+                <div>
+                  <label htmlFor="contact-email" className="sr-only">Email address</label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required className="h-[50px] w-full min-w-0 rounded-[5px] border border-black/10 px-[14px] font-inter text-[13px] outline-none transition-colors duration-200 focus:border-[#0363F1]" placeholder="Email Address" />
+                </div>
+                <div>
+                  <label htmlFor="contact-phone" className="sr-only">Phone number</label>
+                  <input id="contact-phone" name="phone" type="tel" autoComplete="tel" className="h-[50px] w-full min-w-0 rounded-[5px] border border-black/10 px-[14px] font-inter text-[13px] outline-none transition-colors duration-200 focus:border-[#0363F1]" placeholder="Phone Number" />
+                </div>
+                <div>
+                  <label htmlFor="contact-service" className="sr-only">Select a service</label>
+                  <select id="contact-service" name="service" value={selectedService} onChange={(event) => setSelectedService(event.target.value)} required className="h-[50px] w-full min-w-0 rounded-[5px] border border-black/10 px-[14px] font-inter text-[13px] text-black/70 outline-none transition-colors duration-200 focus:border-[#0363F1]">
                   <option value="" disabled>Select Service</option>
                   <option>Flight Reservation</option>
                   <option>Hotel Booking</option>
                   <option>Visa Assistance</option>
                   <option>Tour Package</option>
                   <option>Logistics Services</option>
-                </select>
+                  </select>
+                </div>
               </div>
-              <textarea name="message" className="min-h-[120px] rounded-[5px] border border-black/10 px-[14px] py-[14px] font-inter text-[13px] outline-none transition-colors duration-200 focus:border-[#0363F1]" placeholder="Your Message" />
+              <label htmlFor="contact-message" className="sr-only">Your message</label>
+              <textarea id="contact-message" name="message" value={message} onChange={(event) => setMessage(event.target.value)} required className="min-h-[120px] w-full min-w-0 resize-y rounded-[5px] border border-black/10 px-[14px] py-[14px] font-inter text-[13px] outline-none transition-colors duration-200 focus:border-[#0363F1]" placeholder="Your Message" />
               <button type="submit" className="flex h-[54px] items-center justify-center rounded-[10px] bg-[#0363F1] font-inter text-[18px] font-semibold leading-none text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#024dbb] hover:shadow-[0_10px_18px_0_#0363F140]">
                 Get In Touch
               </button>
@@ -160,5 +207,11 @@ const ContactPage = () => {
     </main>
   );
 };
+
+const ContactPage = () => (
+  <Suspense fallback={<main className="min-h-screen bg-white" />}>
+    <ContactPageContent />
+  </Suspense>
+);
 
 export default ContactPage;

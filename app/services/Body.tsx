@@ -94,49 +94,49 @@ const Body = () => {
       title: "Flight Reservations",
       description:
         "We book both domestic and international flights at the best prices for business, leisure, education or medical trips.",
-      image: "/works (8).png",
+      image: "/optimized/service-flight-reservations.webp",
     },
     {
       title: "Hotel Reservations",
       description:
         "We arrange hotel bookings worldwide, offering comfortable accommodation that suits different budgets.",
-      image: "/works (1).png",
+      image: "/optimized/service-hotel-reservations.webp",
     },
     {
       title: "Visa Assistance",
       description:
         "Professional guidance through the visa application process for different countries with easy documentation.",
-      image: "/works (2).png",
+      image: "/optimized/service-visa-assistance.webp",
     },
     {
       title: "Tour Packages",
       description:
         "Exciting local and international tour packages for individuals, families, groups, schools and corporate organizations.",
-      image: "/works (3).png",
+      image: "/optimized/service-tour-packages.webp",
     },
     {
       title: "International Passport Processing",
       description:
         "We guide you through the Nigerian international passport application and renewal process smoothly.",
-      image: "/works (4).png",
+      image: "/optimized/service-international-passport.webp",
     },
     {
       title: "Yellow Fever Card Processing",
       description:
         "We help you process your authentic Yellow Fever Card required for international travel.",
-      image: "/works (5).png",
+      image: "/optimized/service-yellow-fever-card.webp",
     },
     {
       title: "Local Ticketing",
       description:
         "We provide secure bookings for local transportation, making travel within Nigeria more convenient.",
-      image: "/works (6).png",
+      image: "/optimized/service-local-ticketing.webp",
     },
     {
       title: "Logistics Services",
       description:
         "We deliver parcels, documents and goods safely and efficiently for individuals and businesses.",
-      image: "/works (7).png",
+      image: "/optimized/service-logistics.webp",
     },
   ];
 
@@ -152,11 +152,11 @@ const Body = () => {
         </h2>
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1120px] grid-cols-1 justify-items-center gap-[20px] sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mx-auto grid w-full max-w-[1120px] grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((item, index) => (
           <div
             key={index}
-            className="group flex h-[322px] w-full max-w-[255px] flex-col items-center rounded-[20px] bg-white px-[16px] pb-[14px] pt-[13px] text-center shadow-[0_0_4px_0_#00000026] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_26px_0_#00000024]"
+            className="group flex h-[322px] w-full max-w-[330px] min-w-0 flex-col items-center rounded-[20px] bg-white px-[16px] pb-[14px] pt-[16px] text-center shadow-[0_0_4px_0_#00000026] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_26px_0_#00000024]"
           >
             <div className="relative h-[123px] w-full max-w-[202px]">
               <Image
@@ -189,10 +189,10 @@ const Body = () => {
 
       <div className="relative mx-auto mt-[38px] min-h-[177px] w-full max-w-[1120px] overflow-hidden rounded-[20px] bg-[#051B48] text-white">
         <Image
-          src="/services/cta-image.png"
+          src="/optimized/services-cta.webp"
           alt="Airplane window view"
           fill
-          sizes="1120px"
+          sizes="(min-width: 1280px) 1120px, 100vw"
           className="object-cover object-right"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#061947] via-[#06327B]/95 to-[#06327B]/10" />
@@ -219,7 +219,7 @@ const Body = () => {
                 <ContactArrowIcon />
               </Link>
               <a
-                href="https://wa.me/2349345676537"
+                href="https://wa.me/2349345645679"
                 className="inline-flex h-[30px] items-center justify-center gap-[7px] rounded-[5px] border border-white/80 px-[12px] font-inter text-[11px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#0B2B57]"
               >
                 <WhatsappIcon />

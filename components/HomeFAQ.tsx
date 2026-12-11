@@ -68,29 +68,29 @@ const faqs = [
   {
     question: "How long does visa processing take?",
     answer:
-      "Visa processing times vary depending on the destination country, visa type, and embassy requirements. On average, processing can take 5 to 30 business days.",
+      "Visa processing times vary by destination, visa type, and current embassy requirements. Contact our team for guidance based on your destination and travel dates.",
   },
   {
-    question: "How long until we deliver your first blog post?",
+    question: "Can you help with flights, hotels, and tour packages?",
     answer:
-      "Delivery timelines depend on the service selected, pickup location, and destination. Our team confirms the timeline before processing your request.",
+      "Yes. Our team can help you plan flight reservations, hotel bookings, and local or international tour packages. Share your destination and dates through the contact form.",
   },
   {
-    question: "How long until we deliver your first blog post?",
+    question: "What should I prepare for visa or passport assistance?",
     answer:
-      "We keep you updated throughout the process and share clear delivery expectations once your request is reviewed.",
+      "Requirements vary by destination and application type. Contact us with the service you need and we’ll help you confirm the relevant documents and next steps.",
   },
   {
-    question: "How long until we deliver your first blog post?",
+    question: "Can I arrange a parcel or document delivery?",
     answer:
-      "For urgent requests, contact our team directly so we can recommend the fastest available travel or logistics option.",
+      "Yes. We handle parcel, document, and goods delivery requests. Contact our team with the pickup and destination details to discuss options.",
   },
 ];
 
 const inputClass =
-  "h-[50px] rounded-[5px] border border-[#0000001A] bg-white px-5 font-inter text-[14px] font-normal text-[#050505B2] outline-none transition-colors duration-200 placeholder:text-[#050505B2] focus:border-[#0363F1]";
+  "h-[50px] w-full min-w-0 rounded-[5px] border border-[#0000001A] bg-white px-4 font-inter text-[14px] font-normal text-[#050505B2] outline-none transition-colors duration-200 placeholder:text-[#050505B2] focus:border-[#0363F1]";
 
-const whatsappNumber = "2349345676537";
+const whatsappNumber = "2349345645679";
 
 const openWhatsAppMessage = (formData: FormData) => {
   const name = String(formData.get("name") || "").trim();
@@ -123,7 +123,7 @@ const HomeFAQ = () => {
 
   return (
     <section className="w-full bg-white px-4 py-[44px] sm:px-6">
-      <div className="mx-auto grid max-w-[1250px] grid-cols-1 gap-[48px] lg:grid-cols-[558px_560px] lg:items-start lg:justify-between">
+      <div className="mx-auto grid w-full max-w-[1250px] grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-8 xl:gap-12">
         <div>
           <p className="font-inter text-[11px] font-semibold uppercase leading-none text-[#0363F1]">
             Frequently Asked Questions
@@ -187,16 +187,28 @@ const HomeFAQ = () => {
             We’re Here to Help You
           </h2>
 
-          <form onSubmit={handleSubmit} className="mt-[25px] rounded-[20px] bg-[#F2F8FF] p-5 transition-shadow duration-300 hover:shadow-[0_10px_28px_0_#0363F11A]">
-            <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2">
-              <input name="name" type="text" placeholder="Full Name" className={inputClass} />
-              <input name="email" type="email" placeholder="Email Address" className={inputClass} />
-              <input name="phone" type="tel" placeholder="Phone Number" className={inputClass} />
+          <form onSubmit={handleSubmit} className="mt-[25px] w-full min-w-0 rounded-[20px] bg-[#F2F8FF] p-4 transition-shadow duration-300 hover:shadow-[0_10px_28px_0_#0363F11A] sm:p-5">
+            <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="home-contact-name" className="sr-only">Full name</label>
+                <input id="home-contact-name" name="name" type="text" autoComplete="name" required placeholder="Full Name" className={inputClass} />
+              </div>
+              <div>
+                <label htmlFor="home-contact-email" className="sr-only">Email address</label>
+                <input id="home-contact-email" name="email" type="email" autoComplete="email" required placeholder="Email Address" className={inputClass} />
+              </div>
+              <div>
+                <label htmlFor="home-contact-phone" className="sr-only">Phone number</label>
+                <input id="home-contact-phone" name="phone" type="tel" autoComplete="tel" placeholder="Phone Number" className={inputClass} />
+              </div>
 
               <div className="relative">
+                <label htmlFor="home-contact-service" className="sr-only">Select a service</label>
                 <select
+                  id="home-contact-service"
                   name="service"
                   defaultValue=""
+                  required
                   className={`${inputClass} w-full appearance-none pr-12`}
                 >
                   <option value="" disabled>
@@ -215,10 +227,13 @@ const HomeFAQ = () => {
               </div>
             </div>
 
+            <label htmlFor="home-contact-message" className="sr-only">Your message</label>
             <textarea
+              id="home-contact-message"
               name="message"
+              required
               placeholder="Your Message"
-              className="mt-[16px] h-[100px] w-full resize-none rounded-[5px] border border-[#0000001A] bg-white px-5 py-4 font-inter text-[14px] font-normal text-[#050505B2] outline-none transition-colors duration-200 placeholder:text-[#050505B2] focus:border-[#0363F1]"
+              className="mt-4 h-[100px] w-full min-w-0 resize-y rounded-[5px] border border-[#0000001A] bg-white px-4 py-3 font-inter text-[14px] font-normal text-[#050505B2] outline-none transition-colors duration-200 placeholder:text-[#050505B2] focus:border-[#0363F1]"
             />
 
             <button

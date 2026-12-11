@@ -56,10 +56,12 @@ const FloatingCards = () => (
     <div className="absolute left-[125px] top-8 h-[265px] w-[133px] rounded-bl-[10px] rounded-tl-[10px] bg-white shadow-[0_0_12.5px_rgba(3,99,241,0.63)]" />
     <div className="absolute left-[252px] top-0 h-[297px] w-[139px] rounded-br-[10px] rounded-t-[10px] bg-white shadow-[0_0_12.5px_rgba(3,99,241,0.63)]" />
     <Image
-      src="/home-hero-cards.png"
+      src="/optimized/home-hero-cards.webp"
       alt="Travel service cards"
       width={266}
       height={303}
+      sizes="266px"
+      preload
       className="absolute left-[125px] top-0 h-[303px] w-[266px] object-cover"
     />
     <div className="absolute left-0 top-[235px] flex h-[34px] w-[132px] items-start gap-0.5 rounded-[5px] border-[3px] border-[#2a2828] bg-white px-1 py-[3px] text-[#050505]">
@@ -69,13 +71,13 @@ const FloatingCards = () => (
         <p className="[font-family:Inter,sans-serif] text-[7px] font-normal">Always Successful in all Process.</p>
       </div>
     </div>
-    <div className="absolute left-[381px] top-8 flex h-[34px] w-[132px] items-start gap-0.5 rounded-[5px] border-[3px] border-[#316992] bg-white px-1 py-[3px] text-[#050505]">
+    <div className="absolute left-[365px] top-8 flex h-[42px] w-[148px] items-center gap-1 rounded-[5px] border-[3px] border-[#316992] bg-white px-1 py-1 text-[#050505]">
       <div className="flex h-[17px] w-[17px] items-center justify-center">
         <FastIcon />
       </div>
-      <div className="w-[104px] leading-none">
-        <p className="[font-family:Inter,sans-serif] text-[9px] font-medium">We are fast and reliable</p>
-        <p className="[font-family:Inter,sans-serif] text-[7px] font-normal">We deliver message to you, faster than you think.</p>
+      <div className="min-w-0 flex-1 leading-tight">
+        <p className="[font-family:Inter,sans-serif] text-[9px] font-semibold">Fast &amp; reliable</p>
+        <p className="mt-0.5 [font-family:Inter,sans-serif] text-[7px] font-normal">Timely updates at every step.</p>
       </div>
     </div>
   </div>
@@ -91,10 +93,11 @@ const HomeHero = () => {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-slate-950">
       <Image
-        src="/home-hero.png"
+        src="/optimized/home-hero.webp"
         alt="Traveler looking at an airplane through an airport window"
         fill
-        priority
+        sizes="100vw"
+        preload
         className="object-cover object-center"
       />
       <div className="absolute inset-0 bg-[#001b35]/35" />

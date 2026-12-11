@@ -103,11 +103,11 @@ const HomeServices = () => {
           </p>
         </div>
 
-        <div className="mx-auto mt-9 grid max-w-252.5 grid-cols-1 justify-items-center gap-3.75 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mx-auto mt-9 grid w-full max-w-[1120px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
             <article
               key={service.title}
-              className="group flex min-h-27 w-full max-w-59 items-center gap-2.5 rounded-[5px] border-[0.2px] border-[#05050533] bg-white p-[15px] shadow-[0_2px_7px_rgba(0,0,0,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0363F166] hover:shadow-[0_10px_22px_rgba(3,99,241,0.16)]"
+              className="group flex min-h-27 min-w-0 w-full items-center gap-2.5 rounded-[5px] border-[0.2px] border-[#05050533] bg-white p-[15px] shadow-[0_2px_7px_rgba(0,0,0,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0363F166] hover:shadow-[0_10px_22px_rgba(3,99,241,0.16)]"
             >
               <div className="flex w-[45.128px] shrink-0 flex-col items-start gap-2.5">
                 <div className="flex h-10.75 w-[45.128px] items-center justify-center rounded-[5px] border-[0.5px] border-[#8FBFFA] bg-[#E0EEFF] transition-transform duration-300 group-hover:scale-105">

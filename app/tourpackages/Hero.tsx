@@ -4,11 +4,12 @@ const Hero = () => {
   return (
     <section className="relative min-h-[420px] w-full overflow-hidden sm:min-h-[478px]">
       <Image
-        src="/image 21.png"
+        src="/optimized/tour-packages-hero.webp"
         alt="Tour packages"
         fill
         className="object-cover"
-        priority
+        sizes="100vw"
+        preload
       />
     </section>
   );

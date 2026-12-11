@@ -1,27 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
+import ChristmasPackageCard from "./ChristmasPackageCard";
 
 const packages = [
   {
-    image: "/hand-picked-packages/dubai-getway.png",
+    image: "/optimized/package-dubai.webp",
     title: "Dubai Gateway",
     nights: 4,
     days: 5,
   },
   {
-    image: "/hand-picked-packages/london-experince.png",
+    image: "/optimized/package-london.webp",
     title: "London Experience",
     nights: 6,
     days: 7,
   },
   {
-    image: "/hand-picked-packages/canada-discovery.png",
+    image: "/optimized/package-canada.webp",
     title: "Canada Discovery",
     nights: 7,
     days: 8,
   },
   {
-    image: "/hand-picked-packages/turkey-delight.png",
+    image: "/optimized/package-turkey.webp",
     title: "Turkey Delight",
     nights: 5,
     days: 6,
@@ -70,8 +71,8 @@ const BookNowArrowIcon = () => (
 const HomeFeaturedToursLogistics = () => {
   return (
     <>
-      <section className="w-full bg-white px-4 py-10 text-black sm:px-[14px]">
-        <div className="mx-auto max-w-[1400px]">
+      <section className="w-full bg-white px-4 py-10 text-black sm:px-7">
+        <div className="mx-auto w-full max-w-[1118px]">
           <div>
             <p className="text-[11px] font-semibold uppercase leading-none text-[#0363F1]">
               FEATURED TOUR PACKAGES
@@ -82,19 +83,22 @@ const HomeFeaturedToursLogistics = () => {
             </h2>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <ChristmasPackageCard />
+
+          <div className="mt-8 flex flex-wrap justify-center gap-4 sm:gap-5">
             {packages.map((pkg) => (
               <article
                 key={pkg.title}
-                className="group h-[280px] w-full max-w-[284px] overflow-hidden rounded-[10px] bg-white shadow-[0_0_6px_0_#00000026] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_26px_0_#0000002B]"
+                className="group h-[280px] w-full max-w-[260px] overflow-hidden rounded-[10px] bg-white shadow-[0_0_6px_0_#00000026] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_26px_0_#0000002B]"
               >
                 <div className="h-[143px] w-full overflow-hidden">
                   <Image
                     src={pkg.image}
                     alt={pkg.title}
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    width={284}
+                    width={260}
                     height={143}
+                    sizes="(min-width: 1280px) 260px, (min-width: 768px) 284px, 90vw"
                   />
                 </div>
 

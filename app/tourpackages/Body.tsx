@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const packages = [
   {
-    image: "/hand-picked-packages/dubai-getway.png",
+    image: "/optimized/package-dubai.webp",
     title: "Dubai Gateway",
     nights: 4,
     days: 5,
@@ -11,7 +11,7 @@ const packages = [
     badgeClass: "bg-[#ED7911]",
   },
   {
-    image: "/hand-picked-packages/london-experince.png",
+    image: "/optimized/package-london.webp",
     title: "London Experience",
     nights: 6,
     days: 7,
@@ -19,7 +19,7 @@ const packages = [
     badgeClass: "bg-[#55D86A]",
   },
   {
-    image: "/hand-picked-packages/canada-discovery.png",
+    image: "/optimized/package-canada.webp",
     title: "Canada Discovery",
     nights: 7,
     days: 8,
@@ -27,7 +27,7 @@ const packages = [
     badgeClass: "bg-[#0363F1]",
   },
   {
-    image: "/hand-picked-packages/turkey-delight.png",
+    image: "/optimized/package-turkey.webp",
     title: "Turkey Delight",
     nights: 5,
     days: 6,
@@ -141,7 +141,7 @@ const Body = () => {
           </div>
 
           <Link
-            href="/contact"
+            href="#package-list"
             className="mt-[2px] hidden items-center gap-[10px] font-inter text-[13px] font-semibold leading-none text-[#0363F1] transition hover:text-[#024dbb] sm:inline-flex"
           >
             View All Packages
@@ -149,7 +149,7 @@ const Body = () => {
           </Link>
         </div>
 
-        <div className="mt-[38px] grid grid-cols-1 justify-items-center gap-[22px] sm:grid-cols-2 xl:grid-cols-4">
+        <div id="package-list" className="mt-8 scroll-mt-24 flex flex-wrap justify-center gap-4 sm:gap-5">
           {packages.map((pkg) => (
             <article
               key={pkg.title}
@@ -160,7 +160,7 @@ const Body = () => {
                   src={pkg.image}
                   alt={pkg.title}
                   fill
-                  sizes="315px"
+                  sizes="(min-width: 1280px) 315px, (min-width: 768px) 45vw, 90vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
                 <span
@@ -206,7 +206,7 @@ const Body = () => {
 
                 <div className="mt-[22px]">
                   <Link href="/contact" className="flex h-[38px] w-full items-center justify-center gap-[8px] rounded-[5px] bg-[#ED7911] text-[11px] font-medium leading-none text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d96c0c]">
-                    View Details
+                    Ask About This Package
                     <BookNowArrowIcon />
                   </Link>
                 </div>
@@ -246,10 +246,10 @@ const Body = () => {
 
         <div className="relative mt-[32px] min-h-[150px] overflow-hidden rounded-[20px] bg-[#06327B] text-white">
           <Image
-            src="/tour-packages/tour-packages-cta.png"
+            src="/optimized/tour-packages-cta.webp"
             alt="Explore mountain tour packages"
             fill
-            sizes="1400px"
+            sizes="(min-width: 1280px) 1400px, 100vw"
             className="object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#061947] via-[#0363F1]/70 to-[#0363F1]/15" />

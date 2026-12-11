@@ -41,20 +41,20 @@ const logisticsItems = [
 
 const HomeLogisticsServices = () => {
   return (
-    <section className="w-full bg-white px-4 py-8 sm:px-[14px]">
-      <div className="mx-auto max-w-[1460px] overflow-hidden rounded-[10px] bg-[#0D4B93] transition-shadow duration-300 hover:shadow-[0_12px_30px_0_#0363F133]">
+    <section className="w-full bg-white px-4 py-8 sm:px-7">
+      <div className="mx-auto w-full max-w-[1118px] overflow-hidden rounded-[10px] bg-[#0D4B93] transition-shadow duration-300 hover:shadow-[0_12px_30px_0_#0363F133]">
         <div className="grid min-h-[250px] grid-cols-1 lg:grid-cols-[37%_63%]">
           <div className="relative min-h-[190px] overflow-hidden lg:min-h-full">
             <Image
-              src="/image 2.png"
+              src="/optimized/logistics-van-cta.webp"
               alt="WOW logistics delivery van"
               fill
               className="object-cover transition-transform duration-700 ease-out hover:scale-105"
-              sizes="(min-width: 1024px) 37vw, 100vw"
+              sizes="(min-width: 1280px) 413px, (min-width: 1024px) 35vw, 100vw"
             />
           </div>
 
-          <div className="flex flex-col gap-8 px-6 py-8 text-white sm:px-12 lg:flex-row lg:items-center lg:justify-between lg:px-16 xl:px-[105px]">
+          <div className="flex flex-col gap-8 px-6 py-8 text-white sm:px-12 lg:flex-row lg:items-center lg:justify-between lg:px-8 xl:px-10">
             <div className="max-w-[350px]">
               <p className="text-[11px] font-medium uppercase leading-none text-white/70">
                 LOGISTICS SERVICES

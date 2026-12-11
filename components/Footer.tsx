@@ -77,7 +77,7 @@ const Footer = () => {
   return (
     <footer className="w-full bg-[#051D39] text-[#CFD3D7]">
       <div className="mx-auto max-w-[1280px] px-6 pb-[22px] pt-[48px] lg:px-[50px]">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[227px_270px_180px_150px] lg:justify-between lg:gap-[42px]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-[227px_270px_180px_150px] xl:justify-between xl:gap-[42px]">
           <div>
             <Image
               src="/logo.png"
@@ -106,9 +106,11 @@ const Footer = () => {
                 </span>
 
                 <p className="font-['Roboto'] text-[16px] font-normal leading-[1.5] text-[#CFD3D7]">
-                  8819 Ohio St. South Gate,
+                  The Lords Green Plaza,
                   <br />
-                  CA 90280
+                  No. 1 Imose Close,
+                  <br />
+                  Off Shagamu Road, Ikorodu.
                 </p>
               </div>
 
@@ -118,10 +120,10 @@ const Footer = () => {
                 </span>
 
                 <a
-                  href="mailto:WOWtheworld@gmail.com"
+                  href="mailto:info@wowlogistics.com"
                   className="font-['Roboto'] text-[16px] font-normal leading-[1.5] text-[#CFD3D7] transition hover:text-[#3A86FF]"
                 >
-                  WOWtheworld@gmail.com
+                  info@wowlogistics.com
                 </a>
               </div>
 
@@ -131,10 +133,10 @@ const Footer = () => {
                 </span>
 
                 <a
-                  href="tel:+2349345676537"
+                  href="tel:+2349345645679"
                   className="font-['Roboto'] text-[16px] font-normal leading-[1.5] text-[#CFD3D7] transition hover:text-[#3A86FF]"
                 >
-                  +234 934 567 6537
+                  +234 934 564 5679
                 </a>
               </div>
             </div>

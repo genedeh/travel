@@ -28,7 +28,7 @@ const destinations = [
   },
   {
     image: "/top-destinations/china.png",
-    name: "Chana",
+    name: "China",
     price: "₦210.000",
   },
 ];
@@ -38,14 +38,14 @@ const HomeTopDestinations = () => {
     <section className="w-full bg-white px-4 py-10 sm:px-7">
       <div className="mx-auto w-full max-w-[1118px]">
         <p className="text-[11px] font-semibold uppercase leading-none text-[#0363F1]">
-          HOW IT WORKS
+          TOP DESTINATIONS
         </p>
 
         <h2 className="mt-3 text-[22px] font-semibold leading-[25px] text-black">
           Explore Top Destinations
         </h2>
 
-        <div className="mt-5 grid grid-cols-1 gap-[22px] sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-5 grid grid-cols-1 justify-items-center gap-[22px] sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
           {destinations.map((destination) => (
             <article
               key={destination.name}

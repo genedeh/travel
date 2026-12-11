@@ -6,7 +6,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #ffffff;
+  --foreground: #0f172a;
 }
 
 @theme inline {
@@ -14,13 +14,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #ffffff;
-    --foreground: #ededed;
-  }
 }
 
 body {
@@ -38,16 +31,6 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes testimonial-marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
   }
 }
 
@@ -85,22 +68,10 @@ body {
   animation: gentle-float-centered 5s ease-in-out infinite;
 }
 
-.testimonial-marquee {
-  animation: testimonial-marquee 30s linear infinite;
-}
-
-.testimonial-marquee:hover {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
   .animate-gentle-float,
   .animate-gentle-float-centered,
-  .testimonial-marquee {
-    animation: none !important;
-  }
-
   *,
   *::before,
   *::after {

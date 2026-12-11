@@ -72,11 +72,11 @@ const Body = () => {
       <div className="mx-auto max-w-[1080px] px-4 py-[42px]">
         <div className="flex flex-col items-center text-center">
           <p className="font-inter text-[13px] font-semibold uppercase leading-none text-[#0363F1]">What We Offer</p>
-          <h2 className="mt-[12px] font-inter text-[20px] font-semibold leading-[25px] text-black">Popular Tour Packages</h2>
+        <h2 className="mt-[12px] font-inter text-[20px] font-semibold leading-[25px] text-black">Logistics Services Built for You</h2>
           <div className="mt-[15px] h-0 w-[50px] border-t-[4px] border-[#0363F1]" />
         </div>
 
-        <div className="mt-[40px] grid grid-cols-1 gap-[20px] sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-[32px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => (
             <article key={service.title} className="group flex min-h-[189px] flex-col items-start rounded-[15px] border border-black/20 bg-white p-[14px] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0363F166] hover:shadow-[0_12px_24px_0_#0000001F]">
               <div className={`flex size-[50px] items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-105 ${service.color}`}>
@@ -92,10 +92,10 @@ const Body = () => {
           ))}
         </div>
 
-        <div className="mt-[58px] grid items-center gap-[38px] lg:grid-cols-[minmax(0,600px)_1fr]">
+        <div className="mt-12 grid items-center gap-8 lg:grid-cols-[minmax(0,600px)_1fr] xl:gap-10">
           <div className="grid gap-[30px] md:grid-cols-[minmax(0,308px)_minmax(0,231px)]">
             <div className="group relative h-[259px] overflow-hidden rounded-[20px]">
-              <Image src="/logistic (7).png" alt="Logistics truck shipment" fill sizes="308px" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+              <Image src="/optimized/logistics-deliveries.webp" alt="Logistics truck carrying a shipment" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
             </div>
             <div className="flex min-h-[259px] flex-col justify-center gap-[16px] rounded-[20px] bg-white px-[22px] shadow-[0_0_10px_0_#0000001A] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_0_#00000024]">
               {stats.map((stat) => (

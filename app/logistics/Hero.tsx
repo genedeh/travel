@@ -17,15 +17,16 @@ const Hero = () => {
   return (
     <section className="relative min-h-[448px] w-full overflow-hidden">
       <Image
-        src="/logistic (6).png"
+        src="/optimized/logistics-hero.webp"
         alt="WOW logistics van delivery"
         fill
         className="object-cover"
-        priority
+        sizes="100vw"
+        preload
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#061947] via-[#061947]/80 to-transparent" />
 
-      <div className="relative z-10 flex h-full max-w-[520px] flex-col justify-center px-6 sm:px-10">
+      <div className="relative z-10 flex min-h-[448px] max-w-[560px] flex-col justify-center px-6 pb-8 pt-24 sm:px-10 sm:pt-24">
         <p className="font-inter text-[13px] font-semibold uppercase leading-none text-[#0363F1]">
           Our Logistics Services
         </p>

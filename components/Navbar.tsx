@@ -44,7 +44,6 @@ const Navbar = () => {
             width={128}
             height={128}
             className="h-20 w-24 object-contain sm:size-32"
-            priority
           />
         </div>
 

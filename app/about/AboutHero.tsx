@@ -13,7 +13,7 @@ const AboutHero = () => {
         src="/image 18.png"
         alt="Traveler standing at an airport with a plane outside"
         fill
-        priority
+        preload
         className="object-cover"
         sizes="100vw"
       />
